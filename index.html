@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Наши игры</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%}body{background:#16181b;color:#f2efe8;font:15px/1.35 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;padding:14px;gap:12px;max-width:1240px;margin:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}button:focus-visible{outline:3px solid #ffc75a;outline-offset:2px}
+header{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}h1{font-size:23px;margin:0 auto 0 0}nav{display:flex;gap:4px}nav button{padding:8px 12px;border-radius:8px;color:#b9b5ac}nav [aria-pressed=true]{background:#ffc75a;color:#221a08;font-weight:600}
+#g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:10px}
+.c{position:relative;border-radius:10px;overflow:hidden;background:#000 center/cover;min-height:0}.c span{position:absolute;inset:auto 0 0;padding:26px 10px 8px;background:linear-gradient(transparent,#000e);font-weight:600;line-height:1.15}
+.c i{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#ffc75a;color:#221a08;font:12px/26px sans-serif;text-align:center;padding-left:2px}
+#d{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}#m{flex:1;min-height:0;background:#000;border-radius:10px;overflow:hidden}#m>*{width:100%;height:100%;object-fit:contain;display:block}
+#s{display:flex;gap:8px;height:62px}#s button{position:relative;flex:0 1 108px;border-radius:7px;background:#000 center/cover;opacity:.6}#s [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #ffc75a}#s em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;text-shadow:0 0 6px #000,0 0 6px #000}
+h2{margin:0;font-size:20px}p{margin:2px 0 0}small{color:#b9b5ac}#b{padding:8px 14px;background:#2b2f34;border-radius:8px}.h{display:flex;gap:14px;align-items:center;justify-content:space-between}
+</style>
+<header><h1>Наши игры</h1><nav id="n"></nav></header><main id="g"></main>
+<section id="d" hidden><div class="h"><div><h2 id="t"></h2><p id="x"></p><small id="y"></small></div><button id="b">Назад</button></div><div id="m"></div><div id="s"></div></section>
+<script src="data.js"></script><script>
+const $=i=>document.getElementById(i),R=['Большие','Аркады','Зарисовки'];let r=R[0],last;
+const mk=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p&&p.append(e);return e};
+function list(){$('d').hidden=true;$('m').replaceChildren();$('g').hidden=false;$('n').replaceChildren();$('g').replaceChildren();
+ for(const k of R){const b=mk('button',$('n'),k);b.setAttribute('aria-pressed',k==r);b.onclick=()=>{r=k;history.replaceState(0,'',location.pathname);list()}}
+ for(const q of GAMES.filter(q=>q.r==r)){const b=mk('button',$('g'));b.className='c';b.style.backgroundImage=`url(${q.p[0]})`;mk('span',b,q.n);if(q.v.length)mk('i',b,'▶');b.onclick=()=>{last=q.id;location.hash=q.id}}}
+function show(q){r=q.r;$('g').hidden=true;$('d').hidden=false;$('t').textContent=q.n;$('x').textContent=q.t;$('y').textContent=q.d+' · '+q.e;$('s').replaceChildren();
+ const A=[...q.v.map((u,i)=>[u,q.p[i]||q.p[0],1]),...q.p.map(u=>[u,u,0])];
+ A.forEach(([u,p,v],i)=>{const b=mk('button',$('s'));b.style.backgroundImage=`url(${p})`;b.ariaLabel=v?'Ролик':'Кадр';if(v)mk('em',b,'▶');b.onclick=()=>{[...$('s').children].forEach(z=>z.setAttribute('aria-pressed',z==b));$('m').replaceChildren();const e=mk(v?'video':'img',$('m'));if(v){e.controls=true;e.playsInline=true;e.poster=p}else e.alt=q.n;e.src=u};if(!i)b.click()});$('b').focus()}
+function go(){const q=GAMES.find(q=>q.id==location.hash.slice(1));if(q){r=q.r;list();show(q)}else list()}
+$('b').onclick=()=>{location.hash=''};addEventListener('hashchange',go);go()</script></html>
